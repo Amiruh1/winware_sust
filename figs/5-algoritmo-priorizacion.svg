@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1290" viewBox="0 0 1100 1290">
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4A5868"/></marker></defs>
+<rect width="1100" height="1290" fill="#FFFFFF"/>
+<style>
+ text{font-family:'Segoe UI',Arial,sans-serif;fill:#0F2236}
+ .t{font-size:15px}.s{font-size:13.5px}.b{font-weight:600}.e{font-size:13px;fill:#4A5868;font-weight:600}
+ .l{stroke:#4A5868;stroke-width:1.8;fill:none}
+</style>
+<text x="40" y="34" font-size="22" font-weight="700">Algoritmo de sugerencia y confirmación de la prioridad de un ticket</text>
+<text x="40" y="56" class="s" fill="#566779" style="fill:#566779">Implementado en src/lib/priorizador.ts, src/ia/reglas.ts, src/api/tickets.ts y src/api/app.ts</text>
+
+<!-- 1 Inicio -->
+<rect x="300" y="80" width="160" height="40" rx="20" fill="#0F2236"/><text x="380" y="105" class="t b" text-anchor="middle" style="fill:#fff">Inicio</text>
+<path class="l" d="M380 120 V140" marker-end="url(#p)"/>
+<!-- 2 Entrada -->
+<polygon points="225,142 565,142 535,190 195,190" fill="#E7EEFE" stroke="#1F57E8" stroke-width="2"/>
+<text x="380" y="171" class="t" text-anchor="middle">Entrada: descripción del problema</text>
+<path class="l" d="M380 190 V212" marker-end="url(#p)"/>
+<!-- 3 Ocultar -->
+<rect x="200" y="214" width="360" height="52" rx="6" fill="#E7EEFE" stroke="#1F57E8" stroke-width="2"/>
+<text x="380" y="236" class="t" text-anchor="middle">Ocultar DNI, RUC, correos y celulares</text>
+<text x="380" y="256" class="s" text-anchor="middle">(Ley N.° 29733)</text>
+<path class="l" d="M380 266 V286" marker-end="url(#p)"/>
+<!-- 4 ¿modelo? -->
+<polygon points="380,288 540,338 380,388 220,338" fill="#FDF0D3" stroke="#C98500" stroke-width="2"/>
+<text x="380" y="334" class="t" text-anchor="middle">¿Hay modelo de IA</text><text x="380" y="353" class="t" text-anchor="middle">configurado?</text>
+<path class="l" d="M380 388 V412" marker-end="url(#p)"/><text x="390" y="405" class="e">Sí</text>
+<!-- 5 Bedrock -->
+<rect x="200" y="414" width="360" height="62" rx="6" fill="#E0F5F0" stroke="#01A88D" stroke-width="2"/>
+<text x="380" y="438" class="t" text-anchor="middle">Enviar a Amazon Bedrock (openai.gpt-oss-120b)</text>
+<text x="380" y="460" class="s" text-anchor="middle">pedir JSON {prioridad, motivo}; esperar máx. 8 s</text>
+<path class="l" d="M380 476 V498" marker-end="url(#p)"/>
+<!-- 6 ¿a tiempo? -->
+<polygon points="380,500 540,546 380,592 220,546" fill="#FDF0D3" stroke="#C98500" stroke-width="2"/>
+<text x="380" y="551" class="t" text-anchor="middle">¿Respondió a tiempo?</text>
+<path class="l" d="M380 592 V616" marker-end="url(#p)"/><text x="390" y="609" class="e">Sí</text>
+<!-- 7 ¿JSON válido? -->
+<polygon points="380,618 560,672 380,726 200,672" fill="#FDF0D3" stroke="#C98500" stroke-width="2"/>
+<text x="380" y="664" class="t" text-anchor="middle">¿JSON válido con prioridad</text><text x="380" y="684" class="t" text-anchor="middle">Alta, Media o Baja y motivo?</text>
+<path class="l" d="M380 726 V750" marker-end="url(#p)"/><text x="390" y="743" class="e">Sí</text>
+<!-- 8 sugerencia IA -->
+<rect x="200" y="752" width="360" height="48" rx="6" fill="#E0F5F0" stroke="#01A88D" stroke-width="2"/>
+<text x="380" y="782" class="t" text-anchor="middle">Sugerencia del modelo · origen = IA</text>
+<path class="l" d="M380 800 V826" marker-end="url(#p)"/>
+
+<!-- R reglas -->
+<rect x="640" y="470" width="400" height="150" rx="6" fill="#FFF1E6" stroke="#ED7100" stroke-width="2"/>
+<text x="660" y="496" class="t b">Reglas por palabras clave (respaldo)</text>
+<text x="660" y="522" class="s">«urgente», «no enciende», «no funciona»… → Alta</text>
+<text x="660" y="545" class="s">«cuando pueda», «consulta», «no es urgente»… → Baja</text>
+<text x="660" y="568" class="s">ninguna de las anteriores → Media</text>
+<text x="660" y="596" class="s">origen = automática (se avisa en pantalla)</text>
+<path class="l" d="M540 338 H840 V468" marker-end="url(#p)"/><text x="552" y="330" class="e">No</text>
+<path class="l" d="M540 546 H638" marker-end="url(#p)"/><text x="552" y="538" class="e">No</text>
+<path class="l" d="M560 672 H840 V622" marker-end="url(#p)"/><text x="572" y="664" class="e">No</text>
+<path class="l" d="M1040 545 H1070 V856 H562" marker-end="url(#p)"/>
+
+<!-- 9 guardar -->
+<rect x="200" y="828" width="360" height="62" rx="6" fill="#E7EEFE" stroke="#1F57E8" stroke-width="2"/>
+<text x="380" y="852" class="t" text-anchor="middle">Guardar ticket TK-NNNN en estado Abierto</text>
+<text x="380" y="874" class="s" text-anchor="middle">prioridad sugerida, motivo y origen; confirmada = No</text>
+<path class="l" d="M380 890 V912" marker-end="url(#p)"/>
+<!-- 10 tablero -->
+<rect x="200" y="914" width="360" height="44" rx="6" fill="#E7EEFE" stroke="#1F57E8" stroke-width="2"/>
+<text x="380" y="942" class="t" text-anchor="middle">Mostrar en el tablero con la etiqueta «Sugerida»</text>
+<path class="l" d="M380 958 V980" marker-end="url(#p)"/>
+<!-- 11 ¿confirma? -->
+<polygon points="380,982 560,1034 380,1086 200,1034" fill="#FDF0D3" stroke="#C98500" stroke-width="2"/>
+<text x="380" y="1028" class="t" text-anchor="middle">¿El técnico confirma</text><text x="380" y="1048" class="t" text-anchor="middle">o cambia la prioridad?</text>
+<rect x="640" y="1006" width="400" height="56" rx="6" fill="#FBE5E3" stroke="#B3261E" stroke-width="2"/>
+<text x="840" y="1030" class="t" text-anchor="middle">El ticket espera: no se puede asignar</text>
+<text x="840" y="1050" class="t" text-anchor="middle">ni pasar a «En atención»</text>
+<path class="l" d="M560 1034 H638" marker-end="url(#p)"/><text x="572" y="1026" class="e">No</text>
+<path class="l" d="M840 1006 V936 H562" marker-end="url(#p)" stroke-dasharray="6 5"/>
+<path class="l" d="M380 1086 V1110" marker-end="url(#p)"/><text x="390" y="1103" class="e">Sí</text>
+<!-- 12 final -->
+<rect x="200" y="1112" width="360" height="62" rx="6" fill="#E0F3E7" stroke="#0B6B3A" stroke-width="2"/>
+<text x="380" y="1136" class="t" text-anchor="middle">Prioridad final = la del técnico</text>
+<text x="380" y="1158" class="s" text-anchor="middle">historial: usuario, fecha y hora; sugerida se conserva</text>
+<path class="l" d="M380 1174 V1196" marker-end="url(#p)"/>
+<rect x="300" y="1198" width="160" height="40" rx="20" fill="#0F2236"/><text x="380" y="1223" class="t b" text-anchor="middle" style="fill:#fff">Fin</text>
+<text x="40" y="1272" class="s" style="fill:#566779">La sugerencia nunca bloquea el registro del ticket. La decisión final siempre la toma una persona (Ley N.° 31814).</text>
+</svg>
